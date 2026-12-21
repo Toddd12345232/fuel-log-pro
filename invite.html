@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited to Fuel Log</title>
+<meta name="description" content="Track your fuel, charging and trips. Free on iPhone.">
+<meta property="og:title" content="You're invited to Fuel Log">
+<meta property="og:description" content="Track your fuel, charging and trips. Free on iPhone.">
+<meta property="og:image" content="https://toddd12345232.github.io/fuel-log-pro/icon-192.png">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="icon-192.png">
+<!-- Opened from a friend's link in Fuel Log (☰ → Invite friends): invite.html?c=CODE. It only shows the code and two buttons;
+     nothing is saved or sent from this page. "Open Fuel Log" gives the code to the app (fuellogpro://invite/CODE). -->
+<style>
+:root{--bg:#EEF2F0;--surface:#FFFFFF;--fg:#14211D;--muted:#5A6964;--line:#CBD5D1;--accent:#0C7262;--on:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0F1614;--surface:#18221F;--fg:#E4ECE9;--muted:#93A39D;--line:#2C3A36;--accent:#3FBFA6;--on:#0B1512;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:44px 20px 56px;text-align:center}
+.icon{width:92px;height:92px;border-radius:21px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+h1{font:700 28px/1.2 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;margin:20px 0 8px;text-wrap:balance}
+p{margin:0 0 8px;color:var(--muted)}
+ol{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;text-align:start}
+li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+li b{display:block;margin-bottom:10px}
+.btn{display:block;width:100%;min-height:52px;padding:13px 16px;border-radius:13px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on);font:600 17px/1.4 inherit;font-family:inherit;text-align:center;text-decoration:none}
+.btn.second{background:transparent;color:var(--accent)}
+.code{font:700 27px/1.2 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;letter-spacing:.16em;margin:26px 0 4px;color:var(--fg);user-select:all;-webkit-user-select:all}
+.small{font-size:14px} .small a{color:var(--accent)}
+@media (prefers-reduced-motion: no-preference){.icon{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}@keyframes pop{from{transform:scale(.7);opacity:0}}}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-192.png" alt="">
+  <h1 id="t">You're invited to Fuel Log</h1>
+  <p id="s">Track your fuel, charging and trips. Free on iPhone.</p>
+  <ol>
+    <li><b id="a">1. Get the app</b><a class="btn" id="get" href="https://apps.apple.com/app/id6831477906">Get it on the App Store</a></li>
+    <li id="two"><b id="b">2. Come back here and open it, so your friend gets the credit</b><a class="btn second" id="go" href="#">Open Fuel Log</a></li>
+  </ol>
+  <div id="codeBox"><p class="code" id="code"></p><p class="small" id="h">Or type this code in the app: ☰ → Invite friends.</p></div>
+  <p class="small" style="margin-top:26px"><a href="./" id="p">Privacy Policy</a></p>
+</main>
+<script>
+const TEXT = {
+  "zh-Hant": { t: "朋友邀請你使用 Fuel Log", s: "記錄入油、充電和旅程。iPhone 免費下載。", a: "1. 下載 App", get: "在 App Store 下載", b: "2. 回到這裡打開 App，讓你的朋友得到獎勵", go: "打開 Fuel Log", h: "或者在 App 輸入這個邀請碼：☰ → 邀請朋友。", p: "私隱政策" },
+  "zh-Hans": { t: "朋友邀请你使用 Fuel Log", s: "记录加油、充电和旅程。iPhone 免费下载。", a: "1. 下载 App", get: "在 App Store 下载", b: "2. 回到这里打开 App，让你的朋友得到奖励", go: "打开 Fuel Log", h: "或者在 App 输入这个邀请码：☰ → 邀请朋友。", p: "隐私政策" },
+  ja: { t: "Fuel Logに招待されました", s: "給油、充電、旅行を記録。iPhoneで無料。", a: "1. アプリを入手", get: "App Storeで入手", b: "2. このページに戻ってアプリを開くと、友だちに特典が付きます", go: "Fuel Logを開く", h: "またはアプリでこのコードを入力：☰ → 友だちを招待。", p: "プライバシーポリシー" },
+  ko: { t: "Fuel Log에 초대받았습니다", s: "주유, 충전, 여행을 기록하세요. iPhone에서 무료입니다.", a: "1. 앱 받기", get: "App Store에서 받기", b: "2. 여기로 돌아와 앱을 열면 친구에게 혜택이 적용됩니다", go: "Fuel Log 열기", h: "또는 앱에서 이 코드를 입력하세요: ☰ → 친구 초대.", p: "개인정보 처리방침" }
+};
+const lang = (() => { for (const l of navigator.languages || [navigator.language || "en"]){
+  if (/^zh/i.test(l)) return /hans|zh-(cn|sg|my)|^zh$/i.test(l) && !/hant/i.test(l) ? "zh-Hans" : "zh-Hant";
+  if (/^ja/i.test(l)) return "ja"; if (/^ko/i.test(l)) return "ko"; if (/^en/i.test(l)) return "en"; } return "en"; })();
+if (TEXT[lang]){ document.documentElement.lang = lang; document.title = TEXT[lang].t; for (const k in TEXT[lang]) document.getElementById(k).textContent = TEXT[lang][k]; }
+// only a real code (8 letters and numbers, without the ones that look alike) goes on
+const code = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+if (/^[A-HJKMNP-Z2-9]{8}$/.test(code)){ document.getElementById("code").textContent = code; document.getElementById("go").href = "fuellogpro://invite/" + code; }
+else { document.getElementById("two").remove(); document.getElementById("codeBox").remove(); }
+</script>
+</body>
+</html>
