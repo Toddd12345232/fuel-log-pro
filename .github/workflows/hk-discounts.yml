@@ -2,6 +2,8 @@
 # Used with the Council's written permission. When their pages have changed, read_council.py stops with an error: the old file stays, and GitHub e-mails the owner.
 name: Hong Kong fuel discounts
 on:
+  schedule:
+    - cron: "20 21 * * *"   # 05:20 in Hong Kong, a quiet time for their site
   workflow_dispatch:        # by hand: reads the site too, so not more than once a day
 permissions:
   contents: write
@@ -14,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read the list
-        run: cp jobs/first.json hk-discounts.json
+        run: python3 -I jobs/read_council.py hk-discounts.json
       - name: Save it
         run: |
           git config user.name "github-actions[bot]"
