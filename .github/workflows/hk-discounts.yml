@@ -1,0 +1,34 @@
+# Reads the Consumer Council's walk-in discounts (Oil Price Watch) once a day and saves them as hk-discounts.json, which the app Fuel Log Pro downloads.
+# Used with the Council's written permission. When their pages have changed, read_council.py stops with an error: the old file stays, and GitHub e-mails the owner.
+name: Hong Kong fuel discounts
+on:
+  workflow_dispatch:        # by hand: reads the site too, so not more than once a day
+permissions:
+  contents: write
+  pages: write
+concurrency: hk-discounts
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the list
+        run: cp jobs/first.json hk-discounts.json
+      - name: Save it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hk-discounts.json
+          git diff --cached --quiet || { git commit -q -m "Hong Kong walk-in discounts"; git push -q; }
+      - name: Publish the page, and check that it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # a job's own push doesn't refresh GitHub Pages, so ask for it
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          for i in $(seq 1 30); do
+            sleep 15
+            if curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/hk-discounts.json?$i" | cmp -s - hk-discounts.json; then echo "live"; exit 0; fi
+          done
+          echo "the page still has the old list"; exit 1
