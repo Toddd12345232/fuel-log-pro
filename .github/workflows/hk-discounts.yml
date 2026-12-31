@@ -2,9 +2,13 @@
 # Used with the Council's written permission. When their pages have changed, read_council.py stops with an error: the old file stays, and GitHub e-mails the owner.
 name: Hong Kong fuel discounts
 on:
-  schedule:
-    - cron: "20 21 * * *"   # 05:20 in Hong Kong, a quiet time for their site
-  workflow_dispatch:        # by hand: reads the site too, so not more than once a day
+  schedule:                 # GitHub can start hours late, so there are five starts. Only the first one of the day reads the site; the others see jobs/last-read.txt and leave it alone
+    - cron: "17 19 * * *"   # 03:17 in Hong Kong
+    - cron: "11 20 * * *"   # 04:11
+    - cron: "8 21 * * *"    # 05:08
+    - cron: "43 21 * * *"   # 05:43
+    - cron: "18 22 * * *"   # 06:18
+  workflow_dispatch:        # by hand: the same, never a second reading on one day
 permissions:
   contents: write
   pages: write
@@ -15,22 +19,34 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Read the list
-        run: python3 -I jobs/read_council.py hk-discounts.json
+        with:
+          ref: main         # the newest files, not those of the moment this start was planned: a late start has to see that today is done
+      - name: Read the list, if nobody has today
+        id: read
+        run: |
+          today=$(TZ=Asia/Hong_Kong date +%F)
+          if [ "$(cat jobs/last-read.txt 2>/dev/null)" = "$today" ]; then echo "already read today, $today"; exit 0; fi
+          c=0; python3 -I jobs/read_council.py hk-discounts.json || c=$?
+          # 3: the site couldn't be reached, nothing was read, so the next start may try
+          if [ "$c" != 3 ]; then echo "$today" > jobs/last-read.txt; echo "save=yes" >> "$GITHUB_OUTPUT"; fi
+          exit "$c"
       - name: Save it
+        if: ${{ !cancelled() && steps.read.outputs.save == 'yes' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hk-discounts.json
+          git add hk-discounts.json jobs/last-read.txt
           git diff --cached --quiet || { git commit -q -m "Hong Kong walk-in discounts"; git push -q; }
       - name: Publish the page, and check that it changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          same() { curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/hk-discounts.json?$GITHUB_RUN_ID-$1" | cmp -s - hk-discounts.json; }
+          if same 0; then echo "live already"; exit 0; fi
           # a job's own push doesn't refresh GitHub Pages, so ask for it
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
           for i in $(seq 1 30); do
             sleep 15
-            if curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/hk-discounts.json?$i" | cmp -s - hk-discounts.json; then echo "live"; exit 0; fi
+            if same "$i"; then echo "live"; exit 0; fi
           done
           echo "the page still has the old list"; exit 1

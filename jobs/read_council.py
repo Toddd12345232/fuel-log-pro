@@ -7,8 +7,9 @@ Used with the Consumer Council's written permission, for the walk-in discounts o
 Nothing is guessed. Every number is read four times: the page has two tables of the same list (wide screens, phones), in English and in Chinese.
 When they differ, or anything looks new (a company, a station name, a membership, a date), it stops with an error and the old file stays as it was.
 Uses only Python's own library, so it also runs as a daily job elsewhere.
+Ends with 0: read; 3: the site couldn't be reached at all, so nothing was read and a later start may try; 1: anything else, that was today's reading.
 """
-import sys, re, json, os, time, datetime, urllib.request
+import sys, re, json, os, time, datetime, urllib.request, urllib.error
 from html.parser import HTMLParser
 
 SITE = "https://oil-price.consumer.org.hk"
@@ -135,15 +136,16 @@ def fetch(path):
         return r.read(4_000_000).decode("utf-8")
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; here = os.path.dirname(os.path.abspath(__file__))
+    a = sys.argv[1:]; here = os.path.dirname(os.path.abspath(__file__)); html = {}
     try:
         if a[:1] == ["--saved"]: html = {k: open(os.path.join(a[1], k + ".html"), encoding="utf-8").read() for k in PAGES}; now = datetime.datetime.fromisoformat(a[2]); a = a[3:]
         else:
-            html = {}
             for k, p in PAGES.items(): html[k] = fetch(p); time.sleep(3)
             now = datetime.datetime.now(HKT)
         new = read(html, now)
-    except (Stop, OSError, ValueError, IndexError) as e: sys.exit(f"Not updated: {type(e).__name__}: {e}")
+    except (Stop, OSError, ValueError, IndexError) as e:
+        print(f"Not updated: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(3 if not html and isinstance(e, OSError) and not isinstance(e, urllib.error.HTTPError) else 1)
     f = a[0] if a else os.path.join(here, "discounts.json"); old = {}
     try: old = json.load(open(f, encoding="utf-8"))
     except (OSError, ValueError): pass
