@@ -6,6 +6,7 @@ Run:  python3 -I tools/nearby/read_council.py [out.json]          reads the site
 Used with the Consumer Council's written permission, for the walk-in discounts only. Credit card, member, single-station and other offers are not read.
 Nothing is guessed. Every number is read four times: the page has two tables of the same list (wide screens, phones), in English and in Chinese.
 When they differ, or anything looks new (a company, a station name, a membership, a date), it stops with an error and the old file stays as it was.
+A company that all four tables leave out has no discount in these seven days.
 Uses only Python's own library, so it also runs as a daily job elsewhere.
 Ends with 0: read; 3: the site couldn't be reached at all, so nothing was read and a later start may try; 1: anything else, that was today's reading.
 """
@@ -114,7 +115,12 @@ def read(html, now):   # html: the four pages → what goes in the file
     if any(d != days for d, _ in got.values()): raise Stop("the pages have different days")
     if abs((days[0] - now.date()).days) > 1: raise Stop(f"the list starts on {days[0]}")
     en, tc = {**got["p-en"][1], **got["d-en"][1]}, {**got["p-tc"][1], **got["d-tc"][1]}
-    if set(en) != set(tc) or set(en) != set(CARD): raise Stop(f"companies missing or new: {sorted(set(CARD) ^ set(en))} {sorted(set(CARD) ^ set(tc))}")
+    # a company with no offer at all in these seven days isn't on the page (PetroChina's standard petrol from 1 Jan 2027): no discount.
+    # Believed only when all four tables leave it out, the pages are whole, and most companies are there
+    gone = set(CARD) - set(en)
+    if set(en) != set(tc) or set(en) - set(CARD): raise Stop(f"companies missing or new: {sorted(set(CARD) ^ set(en))} {sorted(set(CARD) ^ set(tc))}")
+    if any("</html>" not in v.lower() for v in html.values()): raise Stop("a page was cut off")
+    if len(gone) > 4 or any(sum(x[0] == k for x in en) < 3 for k in "spd"): raise Stop(f"many companies missing: {sorted(gone)}")
     week, no, say = {"s": {}, "p": {}, "d": {}}, {}, {}
     for (k, c), cells in en.items():
         for i, (a, b) in enumerate(zip(cells, tc[k, c])):
@@ -126,6 +132,7 @@ def read(html, now):   # html: the four pages → what goes in the file
         for i, (a, b) in enumerate(zip(cells, tc[k, c])):
             if a and (a[1] or b[1]): notes.setdefault((a[1], b[1]), []).append(i)
         if notes: say.setdefault(k, {})[c] = [[d, *n] for n, d in notes.items()]
+    for k, c in sorted(gone): week[k][c] = [None] * 7; print(f"not on the page, so no discount: {c} {k}")
     if sum(v is not None for f in week.values() for l in f.values() for v in l) < 20: raise Stop("hardly any discounts: the page may be half written")
     return {"v": 1, "read": now.isoformat(timespec="minutes"), "from": str(days[0]), "to": str(days[-1]), "source": "消費者委員會－油價資訊通", "url": SITE + PAGES["p-tc"], "week": week, "no": no, "say": say}
 
