@@ -7,11 +7,20 @@ hk-park.json    Hong Kong car parks, meters and street spaces
                 Government of the Hong Kong Special Administrative Region, DATA.GOV.HK and the CSDI Portal.
 jp-fuel.json    Japan petrol stations and chargers
                 © OpenStreetMap contributors, ODbL 1.0. Chargers also from Open Charge Map contributors, CC BY 4.0, https://openchargemap.org
+                Petrol stations also from Overture Maps Foundation, https://overturemaps.org, release 2026-12-16.0 (see below)
 jp-park.json    Japan car parks, motorcycle parking, street meters
                 © OpenStreetMap contributors, ODbL 1.0. Open data of the cities and prefectures named in the file (CC BY 4.0 / Public Data License 1.0).
+                Car parks also from Overture Maps Foundation, https://overturemaps.org, release 2026-12-16.0 (see below)
+                Roadside stations: which ones exist, from 「道の駅」一覧 (国土交通省, Public Data License 1.0), https://www.mlit.go.jp/road/Michi-no-Eki/list.html, edited
                 Street parking: Japan Road Traffic Information Center (JARTIC), traffic rules of the prefectural police, edited.
 jp-prices.json  Japan weekly average prices by prefecture
                 Agency for Natural Resources and Energy, 石油製品価格調査 (Public Data License 1.0), edited.
                 https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html
 
 hk-fuel.json, jp-fuel.json and jp-park.json are databases derived from OpenStreetMap and are available under the ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+
+What comes through Overture Maps (places theme), https://docs.overturemaps.org/attribution/
+  AllThePlaces, CC0 1.0, https://www.alltheplaces.xyz
+  Foursquare: Copyright 2024 Foursquare Labs, Inc. All rights reserved. Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+    Changed: put into Overture's schema by Overture Maps Foundation; then selected, joined with the other sources and shortened for Fuel Log.
+  Meta and Microsoft: Community Data License Agreement, Permissive, Version 2.0. Its text: https://cdla.dev/permissive-2-0/ and CDLA-Permissive-2.0.txt in this folder
