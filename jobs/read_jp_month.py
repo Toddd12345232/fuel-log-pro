@@ -39,6 +39,7 @@ def get(path, most=6_000_000):
 
 def find(page, month):   # → (the file's number, the day it came out), or None when that month isn't out yet
     y, m = month.split("-"); name = f"{y}年{int(m)}月"
+    if not re.search(rf"<title>[^<]*小売物価統計調査[^<]*月次 {name}", page): raise Wrong("that isn't the month's page")   # Tokyo's early prices make one from the end of the month itself
     for a in page.split("<article")[1:]:
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", a)))
         if f"主要品目の都市別小売価格【{name}】" not in t: continue

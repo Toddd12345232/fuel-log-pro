@@ -5,6 +5,10 @@ on:
   schedule:                 # once it's there, the other days don't ask the site at all
     - cron: "23 2 17-28 * *"   # 11:23 in Japan, from the 17th to the 28th
   workflow_dispatch:
+    inputs:
+      try:
+        description: "Only try: read this month (like 2026-11) and show it, without saving"
+        default: ""
 permissions:
   contents: write
   pages: write
@@ -17,7 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Only try
+        if: ${{ inputs.try != '' }}
+        env:
+          MONTH: ${{ inputs.try }}
+        run: python3 -I jobs/read_jp_month.py /tmp/try.json --month "$MONTH" && cat /tmp/try.json
       - name: Read last month's prices, if they aren't here yet
+        if: ${{ !inputs.try }}
         run: |
           c=0; python3 -I jobs/read_jp_month.py data/jp-prices.json || c=$?
           # 3: the site couldn't be reached. The next day tries again; only on the last days is that a failure
