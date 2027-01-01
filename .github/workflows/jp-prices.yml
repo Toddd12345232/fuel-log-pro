@@ -1,0 +1,44 @@
+# Japan's official average petrol price of each month, in the 47 prefectural capitals, for the app Fuel Log Pro (data/jp-prices.json).
+# Source: 小売物価統計調査（動向編）, 総務省統計局, on e-Stat, whose terms allow free use with the source named. A month comes out on the Friday of the week with the 19th of the next month.
+name: Japan petrol prices
+on:
+  schedule:                 # once it's there, the other days don't ask the site at all
+    - cron: "23 2 17-28 * *"   # 11:23 in Japan, from the 17th to the 28th
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: jp-prices
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read last month's prices, if they aren't here yet
+        run: |
+          c=0; python3 -I jobs/read_jp_month.py data/jp-prices.json || c=$?
+          # 3: the site couldn't be reached. The next day tries again; only on the last days is that a failure
+          if [ "$c" = 3 ] && [ "$(date -u +%d)" -lt 27 ]; then exit 0; fi
+          exit "$c"
+      - name: Save it
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/jp-prices.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "Japan: last month's petrol prices"; git pull -q --rebase; git push -q; echo "new=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish the page, and check that it changed
+        if: ${{ steps.save.outputs.new == 'yes' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          for i in $(seq 1 30); do
+            sleep 15
+            if curl -sf "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data/jp-prices.json?$GITHUB_RUN_ID-$i" | cmp -s - data/jp-prices.json; then echo "live"; exit 0; fi
+          done
+          echo "the page still has the old prices"; exit 1
