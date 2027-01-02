@@ -18,7 +18,7 @@ def get(u, data=None, wait=100, tries=3):
         time.sleep(5 + 15 * n)
     raise OSError(f"no answer ({r.returncode}): {u[:100]}")
 def save(f, d):
-    with gzip.open(RAW + f, "wt", encoding="utf-8") as o: json.dump(d, o, ensure_ascii=False, separators=(",", ":"))
+    with open(RAW + f, "wb") as o: o.write(gzip.compress(json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))   # the same content gives the same file
     print(f, f"{os.path.getsize(RAW + f) / 1e6:.2f} MB", flush=True)
 def osm():
     A = '[out:json][timeout:95];area["ISO3166-1"="JP"][admin_level=2]->.j;'; U = "https://overpass-api.de/api/interpreter"

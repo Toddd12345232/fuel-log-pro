@@ -24,7 +24,7 @@ def get(u, data=None, wait=45, tries=3):
     if r.returncode or not r.stdout: raise SystemExit(f"no answer ({r.returncode}): {u[:90]}")
     return r.stdout
 def save(f, d):
-    with gzip.open(RAW + f, "wt", encoding="utf-8") as o: json.dump(d, o, ensure_ascii=False, separators=(",", ":"))
+    with open(RAW + f, "wb") as o: o.write(gzip.compress(json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))   # the same content gives the same file
     print(f, f"{os.path.getsize(RAW + f) / 1e6:.2f} MB", flush=True)
 rows = lambda b: list(csv.DictReader(io.StringIO(b.decode("utf-8-sig").lstrip("\ufeff"))))
 
