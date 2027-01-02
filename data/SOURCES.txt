@@ -1,4 +1,4 @@
-Map data for the iPhone app Fuel Log Pro. Edited and shortened by the app's developer. No guarantee: check prices and signs on site.
+Map data for the iPhone app Fuel Log Pro. Edited and shortened by the app's developer, and renewed by programs (.github/workflows and jobs in this repository). No guarantee: check prices and signs on site.
 
 hk-fuel.json    Hong Kong petrol stations and chargers
                 Petrol station places: © OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright
@@ -7,10 +7,10 @@ hk-park.json    Hong Kong car parks, meters and street spaces
                 Government of the Hong Kong Special Administrative Region, DATA.GOV.HK and the CSDI Portal.
 jp-fuel.json    Japan petrol stations and chargers
                 © OpenStreetMap contributors, ODbL 1.0. Chargers also from Open Charge Map contributors, CC BY 4.0, https://openchargemap.org
-                Petrol stations also from Overture Maps Foundation, https://overturemaps.org, release 2026-12-16.0 (see below)
+                Petrol stations also from Overture Maps Foundation, https://overturemaps.org (see below)
 jp-park.json    Japan car parks, motorcycle parking, street meters
                 © OpenStreetMap contributors, ODbL 1.0. Open data of the cities and prefectures named in the file (CC BY 4.0 / Public Data License 1.0).
-                Car parks also from Overture Maps Foundation, https://overturemaps.org, release 2026-12-16.0 (see below)
+                Car parks also from Overture Maps Foundation, https://overturemaps.org (see below)
                 Roadside stations: which ones exist, from 「道の駅」一覧 (国土交通省, Public Data License 1.0), https://www.mlit.go.jp/road/Michi-no-Eki/list.html, edited
                 Street parking: Japan Road Traffic Information Center (JARTIC), traffic rules of the prefectural police, edited.
 jp-prices.json  Japan weekly average prices by prefecture
@@ -18,7 +18,7 @@ jp-prices.json  Japan weekly average prices by prefecture
                 https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html
 tw-fuel.json    Taiwan petrol stations and chargers
                 © OpenStreetMap contributors, ODbL 1.0. Chargers also from Taipei City's car park list (below) and Open Charge Map contributors, CC BY 4.0.
-                Petrol stations also from Overture Maps Foundation, release 2026-12-16.0 (see below)
+                Petrol stations also from Overture Maps Foundation (see below)
 tw-park.json    Taiwan car parks and motorcycle parking, edited
                 Open data of 臺北市, 新北市, 桃園市, 臺中市, 臺南市 and 高雄市 (2027), and the calendar of days off of 行政院人事行政總處 (2026 and 2027),
                 under the Open Government Data License, version 1.0 (政府資料開放授權條款－第1版): https://data.gov.tw/license
@@ -28,7 +28,7 @@ tw-park.json    Taiwan car parks and motorcycle parking, edited
                   臺南市政府交通局 [2027] 臺南市公有收費停車場 (102773), 臺南市各行政區現有認養及代管空地設置停車場明細表 (53592)
                   高雄市政府交通局 [2027] 高雄市公有路外停車場一覽表 (46944), 高雄市民營路外停車場一覽表 (47055)
                   行政院人事行政總處 [2027] 中華民國政府行政機關辦公日曆表 (14718). The numbers are those of https://data.gov.tw/dataset/…
-                Also © OpenStreetMap contributors, ODbL 1.0, and Overture Maps Foundation, release 2026-12-16.0 (see below)
+                Also © OpenStreetMap contributors, ODbL 1.0, and Overture Maps Foundation (see below)
 tw-prices.json  Taiwan, the week's posted price of 台灣中油股份有限公司 (CPC Corporation, Taiwan), the same in all of Taiwan, shortened
                 From CPC's open data: https://www.cpc.com.tw/CP/446. CPC doesn't endorse the app. Stations may charge something else.
 

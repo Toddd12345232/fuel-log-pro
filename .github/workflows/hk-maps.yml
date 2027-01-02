@@ -1,0 +1,43 @@
+# Hong Kong's petrol stations, chargers, car parks, meters and street spaces for the app Fuel Log Pro, read again once a week from the official open data.
+# What it reads, and under which licence: data/SOURCES.txt. A list that looks wrong stays back (jobs/maps/regions/guard.py), and people keep the old one.
+name: Hong Kong map lists
+on:
+  schedule:
+    - cron: "40 19 * * 1"   # Tuesday 03:40 in Hong Kong
+  workflow_dispatch:
+    inputs:
+      big:
+        description: "Yes: a large change is right this time"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency: maps           # one after the other: they all write data/index.json
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MAPS_OUT: /tmp/new
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the official open data
+        id: read
+        continue-on-error: true
+        run: python3 -I jobs/maps/regions/read_hk.py /tmp/hk
+      - name: Not read this time
+        if: ${{ steps.read.outcome == 'failure' }}
+        run: python3 -I jobs/maps/late.py 21 data/hk-fuel.json data/hk-park.json
+      - name: Make the lists
+        if: ${{ steps.read.outcome == 'success' }}
+        run: |
+          mkdir -p /tmp/new; cp data/*.json /tmp/new/
+          python3 -I jobs/maps/nearby/hk_list.py /tmp/hk /tmp/new/hk-fuel.json
+          python3 -I jobs/maps/parking/build_data.py /tmp/hk /tmp/new/hk-park.json
+      - name: Compare them with the old ones, and put them online
+        if: ${{ steps.read.outcome == 'success' }}
+        run: bash jobs/maps/take.sh /tmp/new "${{ inputs.big && 'big' || '' }}" "Hong Kong map lists" hk-fuel hk-park

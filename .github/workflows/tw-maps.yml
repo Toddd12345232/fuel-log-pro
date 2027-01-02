@@ -1,0 +1,48 @@
+# Taiwan's petrol stations, chargers and car parks with their prices for the app Fuel Log Pro, read again once a week from the cities' open data and OpenStreetMap.
+# What it reads, and under which licence: data/SOURCES.txt. A list that looks wrong stays back (jobs/maps/regions/guard.py), and people keep the old one.
+name: Taiwan map lists
+on:
+  schedule:
+    - cron: "50 18 * * 2"   # Wednesday 02:50 in Taiwan
+  workflow_dispatch:
+    inputs:
+      big:
+        description: "Yes: a large change is right this time"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency: maps           # one after the other: they all write data/index.json
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MAPS_OUT: /tmp/new
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Once a month, more places from Overture Maps
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%d)" -gt 7 ]; then echo "not this week"; exit 0; fi
+          pip install -q pyarrow; python3 jobs/maps/regions/read_tw.py overture
+      - name: Read the open data
+        id: read
+        continue-on-error: true
+        run: python3 -I jobs/maps/regions/read_tw.py cities osm ocm
+      - name: Not read this time
+        if: ${{ steps.read.outcome == 'failure' }}
+        run: python3 -I jobs/maps/late.py 21 data/tw-fuel.json data/tw-park.json
+      - name: Make the lists
+        if: ${{ steps.read.outcome == 'success' }}
+        run: |
+          mkdir -p /tmp/new; cp data/*.json /tmp/new/
+          python3 -I jobs/maps/regions/test_read_tw.py
+          python3 -I jobs/maps/regions/build_tw.py
+      - name: Compare them with the old ones, and put them online
+        if: ${{ steps.read.outcome == 'success' }}
+        run: bash jobs/maps/take.sh /tmp/new "${{ inputs.big && 'big' || '' }}" "Taiwan map lists" tw-fuel tw-park
