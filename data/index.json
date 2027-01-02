@@ -2,16 +2,16 @@
 "v": 1,
 "packs": {
 "hk-fuel": {
-"bytes": 154428,
-"zip": 46049,
-"sha": "b1c3b0992ad485a1b0d3b4cc3e10db6e7aa4a157707ab00836673a8a719635cc",
-"made": "2026-12-30"
+"bytes": 154544,
+"zip": 46151,
+"sha": "4c4efe81a7243bfc542075d2936dbb41e116fda57db7ca5be1fd5d4800bd2af4",
+"made": "2027-01-02"
 },
 "hk-park": {
-"bytes": 731703,
-"zip": 184901,
-"sha": "e61a572a03e56c7ce974c843699ab185f926d816975ec4bbb91375d8e61176ef",
-"made": "2026-12-26"
+"bytes": 736438,
+"zip": 185055,
+"sha": "90c2a68e96d354a2708e45f2b2fddb90cef5f2abf01e4d3ce3739708db0d86dd",
+"made": "2027-01-02"
 },
 "jp-fuel": {
 "bytes": 1044649,
