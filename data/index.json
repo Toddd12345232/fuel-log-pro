@@ -14,16 +14,16 @@
 "made": "2027-01-02"
 },
 "jp-fuel": {
-"bytes": 1044649,
-"zip": 348232,
-"sha": "f0d2759ad8b9f5b3c7e1260924d4b2bb0f68bbd3086c9636dda9624df0cbb507",
-"made": "2027-01-01"
+"bytes": 1044905,
+"zip": 348307,
+"sha": "9612bf5898b0110cb8efba9b2975f04e60b1fb33139ae70cc24d66c241f411d2",
+"made": "2027-01-02"
 },
 "jp-park": {
-"bytes": 2933751,
-"zip": 627695,
-"sha": "99aa194de2949c9319430b94815f39732b91c16f88f8317512dea18360348875",
-"made": "2027-01-01"
+"bytes": 2932704,
+"zip": 627435,
+"sha": "fa8fef08254f6ccae7ee47955be1d30d078cb6e8ce58689dc342586da1befa09",
+"made": "2027-01-02"
 },
 "tw-fuel": {
 "bytes": 141644,
