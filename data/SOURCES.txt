@@ -16,8 +16,22 @@ jp-park.json    Japan car parks, motorcycle parking, street meters
 jp-prices.json  Japan weekly average prices by prefecture
                 Agency for Natural Resources and Energy, 石油製品価格調査 (Public Data License 1.0), edited.
                 https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html
+tw-fuel.json    Taiwan petrol stations and chargers
+                © OpenStreetMap contributors, ODbL 1.0. Chargers also from Taipei City's car park list (below) and Open Charge Map contributors, CC BY 4.0.
+                Petrol stations also from Overture Maps Foundation, release 2026-12-16.0 (see below)
+tw-park.json    Taiwan car parks and motorcycle parking, edited
+                Open data of 臺北市, 新北市, 桃園市, 臺中市, 臺南市 and 高雄市 (2027), and the calendar of days off of 行政院人事行政總處 (2026 and 2027),
+                under the Open Government Data License, version 1.0 (政府資料開放授權條款－第1版): https://data.gov.tw/license
+                  臺北市 [2027] 臺北市停車場資訊 (128435) · 新北市政府交通局 [2027] 新北市路外公共停車場資訊 (122955)
+                  桃園市政府交通局 [2027] 桃園市路外停車資訊 (25940) · 臺中市政府交通局 [2027] 臺中市公有路外停車場總表 (83754), 臺中市民營路外停車場總表 (83934)
+                  臺南市政府交通局 [2027] 臺南市公有收費停車場 (102773), 臺南市各行政區現有認養及代管空地設置停車場明細表 (53592)
+                  高雄市政府交通局 [2027] 高雄市公有路外停車場一覽表 (46944), 高雄市民營路外停車場一覽表 (47055)
+                  行政院人事行政總處 [2027] 中華民國政府行政機關辦公日曆表 (14718). The numbers are those of https://data.gov.tw/dataset/…
+                Also © OpenStreetMap contributors, ODbL 1.0, and Overture Maps Foundation, release 2026-12-16.0 (see below)
+tw-prices.json  Taiwan, the week's posted price of 台灣中油股份有限公司 (CPC Corporation, Taiwan), the same in all of Taiwan, shortened
+                From CPC's open data: https://www.cpc.com.tw/CP/446. CPC doesn't endorse the app. Stations may charge something else.
 
-hk-fuel.json, jp-fuel.json and jp-park.json are databases derived from OpenStreetMap and are available under the ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+hk-fuel.json, jp-fuel.json, jp-park.json, tw-fuel.json and tw-park.json are databases derived from OpenStreetMap and are available under the ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
 
 What comes through Overture Maps (places theme), https://docs.overturemaps.org/attribution/
   AllThePlaces, CC0 1.0, https://www.alltheplaces.xyz
