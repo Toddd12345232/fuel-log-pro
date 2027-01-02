@@ -11,7 +11,8 @@ done
 set -e
 python3 -I "$here/regions/packs.py" data
 git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add data jobs/maps/regions/raw
+mkdir -p jobs/maps/read; date -u +%F > "jobs/maps/read/${1%%-*}.txt"   # the day it was last read, also when nothing had changed (late.py)
+git add data jobs/maps/regions/raw jobs/maps/read
 if git diff --cached --quiet; then echo "nothing new"
 else
   git commit -q -m "$what"; git pull -q --rebase; git push -q

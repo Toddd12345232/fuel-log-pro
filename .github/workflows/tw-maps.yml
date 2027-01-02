@@ -22,7 +22,7 @@ jobs:
       MAPS_OUT: /tmp/new
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Once a month, more places from Overture Maps
@@ -36,7 +36,7 @@ jobs:
         run: python3 -I jobs/maps/regions/read_tw.py cities osm ocm
       - name: Not read this time
         if: ${{ steps.read.outcome == 'failure' }}
-        run: python3 -I jobs/maps/late.py 21 data/tw-fuel.json data/tw-park.json
+        run: python3 -I jobs/maps/late.py 21 tw
       - name: Make the lists
         if: ${{ steps.read.outcome == 'success' }}
         run: |

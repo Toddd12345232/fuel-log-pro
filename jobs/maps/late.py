@@ -1,5 +1,6 @@
-"""A source didn't answer, so nothing was read. That happens; the next start tries again. Only when a list has become too old is it an error (GitHub then sends an e-mail).
-  python3 -I late.py <days> data/tw-park.json [...]"""
-import datetime, json, sys
-age = max((datetime.date.today() - datetime.date.fromisoformat(json.load(open(f, encoding="utf-8"))["made"])).days for f in sys.argv[2:])
-print(f"not read this time; the list online is {age} days old"); sys.exit(age > int(sys.argv[1]))
+"""A source didn't answer, so nothing was read. That happens; the next start tries again. Only after too many days without a reading is it an error (GitHub then sends an e-mail).
+  python3 -I late.py <days> <hk, tw or jp>"""
+import datetime, os, sys
+f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "read", sys.argv[2] + ".txt")
+age = (datetime.date.today() - datetime.date.fromisoformat(open(f).read().strip())).days if os.path.exists(f) else 999
+print(f"not read this time; the last reading was {age} days ago"); sys.exit(age > int(sys.argv[1]))

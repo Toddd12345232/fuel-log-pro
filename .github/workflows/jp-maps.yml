@@ -22,7 +22,7 @@ jobs:
       MAPS_OUT: /tmp/new
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Read the open data
@@ -32,7 +32,7 @@ jobs:
           pip install -q pyarrow openpyxl; python3 jobs/maps/regions/read_jp.py
       - name: Not read this time
         if: ${{ steps.read.outcome == 'failure' }}
-        run: python3 -I jobs/maps/late.py 75 data/jp-fuel.json data/jp-park.json
+        run: python3 -I jobs/maps/late.py 75 jp
       - name: Make the lists
         if: ${{ steps.read.outcome == 'success' }}
         run: |
